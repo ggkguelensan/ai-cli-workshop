@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340"
+     font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- ШАБЛОН: прозрачный холст + переиспользуемые детали в <defs>.
+       Палитра = тёмная тема (картинка лежит на тёмной «карточке» деки). -->
+  <defs>
+    <style>
+      .card  { fill:#161b22; stroke:#2a3038; stroke-width:2; }
+      .panel { fill:#11161d; stroke:#2a3038; stroke-width:2; }
+      .t     { fill:#e6edf3; }
+      .t-sub { fill:#9aa7b4; }
+      .a     { fill:#7c9cff; }
+      .a2    { fill:#56d4dd; }
+      .flow  { stroke:#7c9cff; stroke-width:2.5; fill:none; }
+    </style>
+
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c9cff"/>
+      <stop offset="1" stop-color="#56d4dd"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6"
+            orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c9cff"/>
+    </marker>
+
+    <!-- переиспользуемая деталь: карточка-узел -->
+    <symbol id="node" overflow="visible">
+      <rect class="card" width="240" height="74" rx="16"/>
+    </symbol>
+  </defs>
+
+  <!-- акцент-полоска (фирменный градиент) -->
+  <rect x="60" y="26" width="980" height="3" rx="1.5" fill="url(#brand)"/>
+
+  <!-- три узла из одной детали -->
+  <use href="#node" x="60"  y="120"/>
+  <text x="180" y="163" text-anchor="middle" font-size="24" font-weight="600" class="t">Вход</text>
+
+  <use href="#node" x="430" y="120"/>
+  <text x="550" y="157" text-anchor="middle" font-size="24" font-weight="600" class="t">Обработка</text>
+  <text x="550" y="182" text-anchor="middle" font-size="15" class="t-sub">единица работы</text>
+
+  <use href="#node" x="800" y="120"/>
+  <text x="920" y="163" text-anchor="middle" font-size="24" font-weight="600" class="a2">Выход</text>
+
+  <!-- связи через общий маркер -->
+  <line x1="300" y1="157" x2="430" y2="157" class="flow" marker-end="url(#arrow)"/>
+  <line x1="670" y1="157" x2="800" y2="157" class="flow" marker-end="url(#arrow)"/>
+
+  <!-- подпись запечена внутрь -->
+  <text x="60" y="300" font-size="16" class="t-sub">Деталь «node» переиспользована трижды · стрелка и градиент — общие в &lt;defs&gt;</text>
+</svg>

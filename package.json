@@ -1,0 +1,25 @@
+{
+  "name": "ai-cli-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Воркшоп «Настройка AI-CLI»: Claude Code CLI, cmux, Antigravity — Marp-дека из переиспользуемых секций со сборкой на TypeScript + zx",
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "zx scripts/deck.ts build",
+    "preview": "zx scripts/deck.ts preview",
+    "html": "zx scripts/deck.ts html",
+    "pdf": "zx scripts/deck.ts pdf",
+    "reset": "zx scripts/reset.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.1.2",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "zx": "^8.2.4"
+  }
+}

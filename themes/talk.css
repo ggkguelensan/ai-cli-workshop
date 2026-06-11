@@ -1,0 +1,163 @@
+/* @theme talk */
+
+/*
+ * «От LLM к CLI-агентам» — узнаваемая тех-тема для Marp.
+ * Одна тема, две палитры: тёмная (по умолчанию) и светлая.
+ *
+ * ── ПЕРЕКЛЮЧЕНИЕ СВЕТЛАЯ / ТЁМНАЯ ─────────────────────────────────────
+ * Тёмная активна сама по себе. Чтобы включить СВЕТЛУЮ — раскомментируй
+ * ОДНУ строку `:root { … }` в блоке <style> прямо в деке (llms.md),
+ * сразу под frontmatter. Закомментируешь обратно — снова тёмная.
+ *
+ * Почему так: палитра вынесена в CSS-переменные; строка из деки просто
+ * переопределяет `:root` этой темы (инлайн-стиль деки идёт ПОСЛЕ темы,
+ * поэтому побеждает). Переключение доходит до всех слайдов, включая
+ * титульный с `_class: lead`. Готовая светлая палитра — в самом низу файла.
+ *
+ * Диаграммы (assets/llms/*.svg) нарисованы под тёмный фон, поэтому в
+ * светлой теме они лежат на фиксированной тёмной «карточке» (--fig-bg)
+ * и остаются читаемыми — сами SVG трогать не нужно.
+ * ─────────────────────────────────────────────────────────────────────
+ */
+
+@import 'default';
+
+:root {
+  /* ─── ПАЛИТРА: тёмная (по умолчанию) ─── */
+  --bg:       #0e1116;
+  --bg-soft:  #161b22;
+  --fg:       #e6edf3;
+  --muted:    #9aa7b4;
+  --accent:   #7c9cff;
+  --accent-2: #56d4dd;
+  --border:   #2a3038;
+
+  /* фон под диаграммами — всегда тёмный (см. шапку файла) */
+  --fig-bg:   #0e1116;
+
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 28px;
+  line-height: 1.55;
+  padding: 72px 88px;
+  letter-spacing: 0.1px;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+section h1 {
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin: 0 0 0.2em;
+}
+
+section h2 {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 0.5em;
+  padding-bottom: 0.28em;
+  position: relative;
+}
+section h2::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 72px; height: 3px;
+  background: var(--accent-2);
+  border-radius: 2px;
+}
+
+section h3 {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 0.4em;
+}
+
+section ul, section ol { margin: 0.3em 0; padding-left: 1.1em; }
+section li { margin: 0.5em 0; }
+section li::marker { color: var(--accent); }
+
+section strong { color: var(--accent-2); font-weight: 700; }
+section a { color: var(--accent); text-decoration: none; }
+
+section blockquote {
+  border-left: 4px solid var(--accent);
+  background: var(--bg-soft);
+  margin: 0.8em 0;
+  padding: 0.55em 1em;
+  color: var(--fg);
+  font-style: normal;
+  border-radius: 0 8px 8px 0;
+}
+
+section code {
+  font-family: var(--mono);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.08em 0.4em;
+  font-size: 0.85em;
+  color: var(--accent-2);
+}
+
+header {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+section::after {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 17px;
+}
+
+section.lead { text-align: center; align-items: center; }
+section.lead h1 {
+  font-size: 78px;
+  /* Сплошной фирменный цвет, не clip-градиент: -webkit-background-clip:text
+     не поддерживается Apple PDFKit (Preview/Quick Look) — там градиент
+     заливает весь блок и прячет текст. Сплошной цвет рендерится везде. */
+  color: var(--accent);
+}
+section.lead h3 { color: var(--muted); font-weight: 400; }
+
+/* Диаграммы вынесены в assets/llms/*.svg и подключены через ![](...).
+   «Карточка» под картинкой всегда тёмная, чтобы SVG читались в обеих темах. */
+section img {
+  display: block;
+  margin: 0.4em auto 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  background: var(--fig-bg);
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.20);
+}
+
+/* ─── СВЕТЛАЯ ПАЛИТРА ──────────────────────────────────────────────────
+   Скопируй в <style> деки и раскомментируй, чтобы включить светлую тему.
+   Все цвета проверены на контраст по WCAG AA на фоне --bg.
+
+:root {
+  --bg:#f4f6fb; --bg-soft:#e7ecf5; --fg:#1a2230;
+  --muted:#566173; --border:#c3cdde; --accent:#4659d6; --accent-2:#0a6e7d;
+}
+   ───────────────────────────────────────────────────────────────────── */

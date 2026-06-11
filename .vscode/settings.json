@@ -1,0 +1,9 @@
+{
+  // Регистрируем кастомную тему talk для расширения «Marp for VS Code».
+  // После этого превью llms.md (theme: talk) работает прямо в редакторе.
+  "markdown.marp.themes": [
+    "./themes/talk.css"
+  ],
+  // Разрешаем raw-HTML: нужно для живого переключателя темы (клавиша T / кнопка ◐).
+  "markdown.marp.enableHtml": true
+}
